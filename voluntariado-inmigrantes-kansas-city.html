@@ -255,15 +255,31 @@ nav.mpnav .mp-lang-toggle{border-radius:999px!important}
 @media(max-width:700px){nav.mpnav{margin:3px 12px 0;top:3px;padding:0 10px 0 14px}nav.mpnav .mpnav-cta{padding:9px 16px}}
 </style>
   <link rel="stylesheet" href="/footer.css?v=5" />
-  <link rel="stylesheet" href="/nav-donate.css?v=1" />
+  <link rel="stylesheet" href="/nav-donate.css?v=2" />
+  <link rel="stylesheet" href="/nav-menu.css?v=1" />
 </head>
 <body>
 
 <nav class="mpnav" aria-label="Main navigation">
   <a href="/" class="mpnav-logo"><img src="logo.png" alt="" /><span><span style="color:#1a2e44">Migrant</span><span style="color:#0D7A8A">Portal</span></span></a>
   <div class="mpnav-links"><a href="/">Inicio</a><a href="/how-migrantportal-works">Cómo Funciona</a><a href="/vision">Nuestra Visión</a><a href="/find-help">Buscar Ayuda</a><a href="/requests">Ver Solicitudes</a><a href="/faq">Preguntas Frecuentes</a><a href="/contact">Contacto</a></div>
-  <div class="mpnav-right nav-right"><a href="/donate" class="mp-donate">Donar</a><a href="/login" class="mpnav-cta">Iniciar Sesión</a></div>
+  <div class="mpnav-right nav-right"><a href="/donate" class="mp-donate">Donar</a><a href="/login" class="mpnav-cta">Iniciar Sesión</a><button class="hamburger" aria-label="Abrir menú" data-nav="toggle"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button></div>
 </nav>
+
+<div class="mobile-nav" role="dialog" aria-modal="true" aria-label="Menú de navegación">
+  <div class="mobile-nav-header">
+    <span class="mobile-brand"><span>Migrant</span><span>Portal</span></span>
+    <button class="mobile-close" data-nav="close" aria-label="Cerrar menú">×</button>
+  </div>
+    <a href="/" class="mobile-link" data-nav="close">Inicio</a>
+    <a href="/how-migrantportal-works" class="mobile-link" data-nav="close">Cómo Funciona</a>
+    <a href="/vision" class="mobile-link" data-nav="close">Nuestra Visión</a>
+    <a href="/find-help" class="mobile-link" data-nav="close">Buscar Ayuda</a>
+    <a href="/requests" class="mobile-link" data-nav="close">Ver Solicitudes</a>
+    <a href="/faq" class="mobile-link" data-nav="close">Preguntas Frecuentes</a>
+    <a href="/contact" class="mobile-link" data-nav="close">Contacto</a>
+    <a href="/login" class="mobile-cta" data-nav="close">Iniciar Sesión</a>
+</div>
 
 <!-- HERO -->
 <section class="hero">
@@ -436,5 +452,6 @@ nav.mpnav .mp-lang-toggle{border-radius:999px!important}
   </footer>
 
 <script src="/js/mp-onerror-log.js?v=1"></script>
+<script src="/js/mp-nav.js?v=2"></script>
 </body>
 </html>
