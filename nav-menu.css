@@ -1,0 +1,14 @@
+/* Hamburger button and full-screen menu for pages that have no menu styles of their own */
+nav.mpnav .hamburger{display:none;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:8px;background:none;border:0;cursor:pointer;color:#1a2e44}
+nav.mpnav .hamburger svg{width:22px;height:22px}
+.mobile-nav{display:none;position:fixed;inset:0;z-index:300;flex-direction:column;overflow-y:auto;padding:24px;background:#fff}
+.mobile-nav.open{display:flex}
+.mobile-nav-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}
+.mobile-brand{font-family:'Montserrat',sans-serif;font-weight:800;font-size:18px}
+.mobile-brand span:first-child{color:#1a2e44}
+.mobile-brand span:last-child{color:#0D7A8A}
+.mobile-close{min-width:44px;min-height:44px;background:none;border:0;cursor:pointer;font-size:28px;color:#1a2e44}
+.mobile-nav a.mobile-link{display:block;flex-shrink:0;padding:14px 0;border-bottom:1px solid #e5e7eb;font-size:18px;font-weight:600;color:#1a2e44;text-decoration:none}
+.mobile-nav a.mobile-link[aria-current="page"]{color:#0D7A8A}
+.mobile-nav a.mobile-cta{display:block;flex-shrink:0;margin-top:24px;padding:14px;border-radius:8px;background:#0D7A8A;color:#fff;font-size:16px;font-weight:700;text-align:center;text-decoration:none}
+@media print{.mobile-nav{display:none!important}}
