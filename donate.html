@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Donate | MigrantPortal</title>
+<meta name="description" content="Give a one-time gift to MigrantPortal Inc., an IRS-recognized 501(c)(3), to help migrant families in the Kansas City area begin again." />
+<meta name="robots" content="noindex" />
+<link rel="canonical" href="https://migrantportal.com/donate" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800&display=swap" rel="stylesheet" />
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--teal:#007C84;--teal-d:#005f66;--teal-lt:#e6f7f8;--orange:#D13A06;--green:#16a34a;--text:#0D0D0D;--g700:#3d3d3d;--g600:#555;--g200:#E8E8E8;--g100:#F4F4F4;--bg:#F6F8FA}
+body{font-family:'Inter',sans-serif;color:var(--text);background:var(--bg);line-height:1.6}
+h1,h2,h3{font-family:'Montserrat',sans-serif;line-height:1.2}
+a{color:var(--teal);text-decoration:none}
+svg{flex:none;color:#007C84}
+.verified svg,.cta svg{color:#fff}
+svg use{stroke:currentColor}
+.nav{background:#fff;border-bottom:1px solid var(--g200);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-family:'Montserrat';font-weight:800;color:var(--teal);font-size:19px}
+.nav .links{display:flex;gap:22px;font-size:14px;font-weight:500}
+.nav .links a{color:var(--g700)}
+.nav .links .active{background:var(--orange);color:#fff;font-weight:600;padding:7px 16px;border-radius:8px}
+.cancel{display:none;font-size:13px;color:var(--g600);margin:-6px 0 14px;text-align:center}
+.cancel.show{display:block}
+.ways{max-width:1020px;margin:30px auto 0;padding:0 16px}
+.ways h3{font-size:18px;color:var(--teal-d);margin-bottom:12px;text-align:center}
+.ways .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:800px){.ways .grid{grid-template-columns:1fr}}
+.ways .grid.two{grid-template-columns:repeat(2,1fr)}
+@media(max-width:800px){.ways .grid.two{grid-template-columns:1fr}}
+.ways .w{background:#fff;border:1px solid var(--g200);border-radius:12px;padding:16px;font-size:13.5px;color:var(--g700)}
+.ways .w b{display:block;font-family:'Montserrat';font-size:14.5px;color:var(--text);margin-bottom:4px}
+.stick{display:none}
+@media(max-width:800px){.stick{display:block;position:sticky;bottom:0;background:#fff;border-top:1px solid var(--g200);padding:10px 16px;z-index:5}.stick a{display:block;background:var(--orange);color:#fff;text-align:center;font-weight:700;padding:13px;border-radius:10px}}
+@media(max-width:560px){.nav .links a:not(.active){display:none}}
+
+.hero{background:linear-gradient(135deg,#005f66 0%,#007C84 55%,#0973A7 100%);color:#fff;text-align:center;padding:56px 20px 110px;position:relative}
+.eyebrow{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;opacity:.85;margin-bottom:14px}
+.hero h1{font-size:clamp(28px,5.2vw,44px);max-width:760px;margin:0 auto 14px}
+.hero p{max-width:620px;margin:0 auto;font-size:17px;opacity:.95}
+.verified{display:inline-flex;align-items:center;gap:8px;margin-top:22px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:8px 16px;border-radius:999px;font-size:13px;font-weight:600}
+
+.wrap{position:relative;z-index:2;max-width:1020px;margin:-70px auto 0;padding:0 16px;display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:stretch}
+@media(max-width:800px){.wrap{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(0,40,60,.10);padding:28px}
+.card h2{font-size:20px;margin-bottom:4px}
+.sub{font-size:14px;color:var(--g600);margin-bottom:20px}
+.toggle{display:grid;grid-template-columns:1fr 1fr;background:var(--g100);border-radius:10px;padding:4px;margin-bottom:18px}
+.toggle button{border:0;background:transparent;padding:11px;border-radius:8px;font-weight:600;font-size:14px;color:var(--g600);cursor:pointer;font-family:inherit}
+.toggle button.on{background:#fff;color:var(--teal);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.amounts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+@media(max-width:420px){.amounts{grid-template-columns:repeat(2,1fr)}}
+.amt{border:1.5px solid var(--g200);background:#fff;border-radius:10px;padding:14px 0;font-size:18px;font-weight:700;font-family:'Montserrat';cursor:pointer;color:var(--text);transition:.15s}
+.amt:hover{border-color:var(--teal)}
+.amt.on{border-color:var(--teal);background:var(--teal-lt);color:var(--teal-d)}
+.custom{display:flex;align-items:center;border:1.5px solid var(--g200);border-radius:10px;padding:0 14px;margin-bottom:6px}
+.custom span{font-weight:700;color:var(--g600)}
+.custom input{border:0;outline:0;flex:1;padding:13px 8px;font-size:16px;font-family:inherit;background:transparent}
+.impact{display:flex;gap:12px;background:var(--teal-lt);border-left:4px solid var(--teal);border-radius:8px;padding:14px 16px;font-size:14.5px;color:#05474d;margin:16px 0 14px}
+.fee{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--g600);margin-bottom:18px}
+.cta{width:100%;background:var(--orange);color:#fff;border:0;border-radius:10px;padding:17px;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:8px}
+.cta:hover{filter:brightness(.95)}
+.pay{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+.pay span{border:1px solid var(--g200);border-radius:6px;padding:3px 9px;font-size:11.5px;font-weight:600;color:var(--g600);background:#fff}
+.fine{font-size:12px;color:var(--g600);margin-top:14px;line-height:1.55;text-align:center}
+
+.side h3{font-size:19px;color:var(--teal-d);margin-bottom:10px}
+.side .quote{font-size:15px;color:var(--g700);margin-bottom:18px}
+.tiers{display:grid;gap:14px;margin-bottom:6px}
+.tier{display:flex;gap:12px}
+.tier .ico{flex:none;width:38px;height:38px;border-radius:10px;background:var(--teal-lt);display:flex;align-items:center;justify-content:center}
+.tier b{font-family:'Montserrat';font-size:14.5px;display:block}
+.tier small{font-size:13px;color:var(--g600);display:block;line-height:1.45}
+
+.trust{max-width:1020px;margin:26px auto 0;padding:0 16px}
+.trust .row{background:#fff;border:1px solid var(--g200);border-radius:14px;padding:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:800px){.trust .row{grid-template-columns:1fr}}
+.badge{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;font-size:12.5px;color:var(--g700);line-height:1.35}
+.badge .seal{width:54px;height:54px;border-radius:50%;background:var(--teal-lt);display:flex;align-items:center;justify-content:center}
+.badge b{font-size:13px;color:var(--text)}
+.badge.pending .seal{background:#fff;border:2px dashed #d4a017}
+.tag{font-size:10px;font-weight:700;background:#fff3cd;color:#7a5b00;border-radius:999px;padding:2px 8px}
+
+.story{max-width:760px;margin:44px auto 0;padding:0 16px;text-align:center}
+.story h2{font-size:clamp(22px,3.5vw,30px);color:var(--teal-d);margin-bottom:14px}
+.story p{font-size:16.5px;color:var(--g700);margin-bottom:12px}
+.story em{color:var(--orange);font-style:normal;font-weight:600}
+.verse{font-size:14px;color:var(--g600);margin-top:14px;font-style:italic}
+
+.note{max-width:1020px;margin:34px auto 0;padding:0 16px}
+.note div{background:#fff8e1;border:1px dashed #d4a017;border-radius:10px;padding:14px 18px;font-size:13px;color:#6b5200}
+.err{background:#fdecea;color:#8a1c0c;border-radius:8px;padding:10px 12px;font-size:14px;margin-bottom:10px}
+.err[hidden]{display:none}
+.cta[disabled]{opacity:.65;cursor:wait}
+.foot a{color:inherit}
+.foot{text-align:center;font-size:12px;color:var(--g600);padding:26px 16px 36px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 12l2.4 2.4L15.8 9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7a4 4 0 118 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M4 5h7a2 2 0 012 2v12a2 2 0 00-2-2H4zM20 5h-7a2 2 0 00-2 2v12a2 2 0 012-2h7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12h6M9 16h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="none" stroke="#9a7400" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="nav">
+  <a class="brand" href="/" style="text-decoration:none">MigrantPortal</a>
+  <div class="links"><a href="/find-help">Find Help</a><a href="/our-story">Our Story</a><a href="/faq">FAQ</a><a class="active" href="/donate">Donate</a></div>
+</div>
+
+<section class="hero">
+  <span class="eyebrow">Standing with migrant families</span>
+  <h1>Every migrant family deserves a place to begin again</h1>
+  <p>Migrants and immigrants arrive in Kansas City having left home, language, and everything familiar behind. Your gift tells a new neighbor: you belong here.</p>
+  <div class="verified"><svg width="18" height="18" ><use href="#shield"/></svg> IRS-recognized 501(c)(3) nonprofit</div>
+</section>
+
+<div class="wrap">
+  <div class="card">
+    <h2>Make your gift</h2>
+    <p class="sub">Secure checkout in under a minute.</p>
+    <div class="amounts" id="amts">
+      <button class="amt">$25</button>
+      <button class="amt on">$50</button>
+      <button class="amt">$100</button>
+      <button class="amt">$250</button>
+    </div>
+    <label class="custom"><span>$</span><input type="number" min="5" max="10000" inputmode="decimal" id="custom" placeholder="Other amount (minimum $5)" aria-label="Other amount in dollars" /></label>
+    <div class="impact"><svg width="22" height="22"><use href="#heart"/></svg><span id="impact">Your $50 can help a migrant child start the school year ready to learn.</span></div>
+    <label class="fee"><input type="checkbox" id="fee" /> <span>Add a little to cover card processing fees, so more of my gift reaches families.</span></label>
+    <div class="err" id="err" role="alert" hidden></div>
+    <button class="cta" id="cta" type="button"><svg width="18" height="18" ><use href="#lock"/></svg><span id="ctat">Give $50 securely</span></button>
+    <div class="pay"><span>Visa</span><span>Mastercard</span><span>Amex</span><span>Apple Pay</span><span>Google Pay</span></div>
+    <p class="fine">Payments are processed by Stripe over an encrypted connection. A receipt is emailed to you right away.</p>
+  </div>
+
+  <div class="card side">
+    <h3>Your gift becomes a new beginning</h3>
+    <p class="quote">When you give, a migrant family stops facing the unknown alone. You help turn a hard first season in a new country into the first chapter of a life rooted in community.</p>
+    <div class="tiers">
+      <div class="tier"><div class="ico"><svg width="22" height="22"><use href="#home"/></svg></div><div><b>A safe place to land</b><small>Housing referrals and emergency help for newly arrived migrant families.</small></div></div>
+      <div class="tier"><div class="ico"><svg width="22" height="22"><use href="#book"/></svg></div><div><b>A voice in a new language</b><small>English classes and guidance that help migrants find work, enroll children in school, and make friends.</small></div></div>
+      <div class="tier"><div class="ico"><svg width="22" height="22"><use href="#heart"/></svg></div><div><b>Dignity, every day</b><small>Essentials for migrant children and parents, delivered with respect and care.</small></div></div>
+    </div>
+    <p class="fine" style="text-align:left;margin-top:18px;border-top:1px solid var(--g200);padding-top:14px">Questions about giving? Write to <a href="mailto:support@migrantportal.com">support@migrantportal.com</a>. A real person will reply.</p>
+  </div>
+</div>
+
+<section class="trust">
+  <div class="row">
+    <div class="badge"><div class="seal"><svg width="28" height="28"><use href="#shield"/></svg></div><b>501(c)(3) verified</b>Look us up on the IRS Tax Exempt Organization Search</div>
+    <div class="badge"><div class="seal"><svg width="28" height="28"><use href="#lock"/></svg></div><b>Secure payments</b>Processed by Stripe, a PCI Level 1 provider</div>
+    <div class="badge"><div class="seal"><svg width="28" height="28"><use href="#doc"/></svg></div><b>Receipts for every gift</b>Emailed to you right away</div>
+    </div>
+</section>
+
+<section class="story">
+  <h2>Small gifts. Lasting change.</h2>
+  <p>For a migrant family, welcome is not a feeling. It is a ride to an appointment, a seat in an English class, a bag of groceries, a neighbor who answers the door.</p>
+  <p>Our whole community is made stronger when migrant neighbors are given the chance to thrive. <em>Your generosity is how that happens.</em></p>
+  <p class="verse">"I was a stranger and you welcomed me." Matthew 25:35</p>
+</section>
+
+<section class="ways">
+  <h3>Other ways to give</h3>
+  <div class="grid two">
+    <div class="w"><b>By check</b>Make payable to MigrantPortal Inc. and mail to:<br>10420 S Ridgeview Rd, Ste 1069<br>Olathe, KS 66061</div>
+    <div class="w"><b>Through your employer</b>Many companies match gifts. Ask HR about a match for MigrantPortal Inc. (EIN 42-2418015). Questions? <a href="mailto:support@migrantportal.com">support@migrantportal.com</a></div>
+  </div>
+</section>
+
+<div class="stick"><a href="#cta">Give now</a></div>
+<div class="foot">© MigrantPortal Inc. · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/contact">Contact</a> · Kansas City</div>
+
+<script src="/api.js"></script>
+<script>
+const amts=document.querySelectorAll('.amt'),ct=document.getElementById('ctat'),imp=document.getElementById('impact');
+const cta=document.getElementById('cta'),err=document.getElementById('err'),custom=document.getElementById('custom'),fee=document.getElementById('fee');
+const lines={25:'Your $25 can put essentials in the hands of a newly arrived migrant family.',50:'Your $50 can help a migrant child start the school year ready to learn.',100:'Your $100 can help a migrant adult learn English and step toward a job.',250:'Your $250 can help a migrant family through an emergency and back to steady ground.'};
+let val=50;
+function render(){ct.textContent=val>=5?`Give $${val} securely`:'Give securely';imp.textContent=lines[val]||(val>=5?`Your $${val} helps a migrant neighbor begin again with dignity.`:'Choose an amount to see what your gift can do.')}
+function showError(m){err.textContent=m;err.hidden=!m}
+amts.forEach(b=>b.onclick=()=>{amts.forEach(x=>x.classList.remove('on'));b.classList.add('on');custom.value='';val=+b.textContent.slice(1);showError('');render()});
+custom.oninput=()=>{amts.forEach(x=>x.classList.remove('on'));val=Math.round(parseFloat(custom.value)*100)/100||0;showError('');render()};
+async function give(){
+  showError('');
+  if(!(val>=5&&val<=10000)){showError('Please choose an amount between $5 and $10,000.');return}
+  cta.disabled=true;
+  try{
+    const r=await fetch(API+'/donations/general-checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({amount_cents:Math.round(val*100),cover_fees:fee.checked})});
+    const d=await r.json().catch(()=>({}));
+    if(r.ok&&d.checkout_url){location.href=d.checkout_url;return}
+    showError(r.status===503?"Online giving isn't open yet. To give now, please send a check (see below) or write to support@migrantportal.com.":(typeof d.detail==='string'?d.detail:'Something went wrong. Please try again.'));
+  }catch(e){showError('We could not reach our payment system. Please check your connection and try again.')}
+  cta.disabled=false;
+}
+cta.onclick=give;
+render();
+</script>
+</body>
+</html>
