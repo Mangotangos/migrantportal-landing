@@ -17,11 +17,6 @@ a{color:var(--teal);text-decoration:none}
 svg{flex:none;color:#007C84}
 .verified svg,.cta svg{color:#fff}
 svg use{stroke:currentColor}
-.nav{background:#fff;border-bottom:1px solid var(--g200);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{font-family:'Montserrat';font-weight:800;color:var(--teal);font-size:19px}
-.nav .links{display:flex;gap:22px;font-size:14px;font-weight:500}
-.nav .links a{color:var(--g700)}
-.nav .links .active{background:var(--orange);color:#fff;font-weight:600;padding:7px 16px;border-radius:8px}
 .cancel{display:none;font-size:13px;color:var(--g600);margin:-6px 0 14px;text-align:center}
 .cancel.show{display:block}
 .ways{max-width:1020px;margin:30px auto 0;padding:0 16px}
@@ -34,7 +29,6 @@ svg use{stroke:currentColor}
 .ways .w b{display:block;font-family:'Montserrat';font-size:14.5px;color:var(--text);margin-bottom:4px}
 .stick{display:none}
 @media(max-width:800px){.stick{display:block;position:sticky;bottom:0;background:#fff;border-top:1px solid var(--g200);padding:10px 16px;z-index:5}.stick a{display:block;background:var(--orange);color:#fff;text-align:center;font-weight:700;padding:13px;border-radius:10px}}
-@media(max-width:560px){.nav .links a:not(.active){display:none}}
 
 .hero{background:linear-gradient(135deg,#005f66 0%,#007C84 55%,#0973A7 100%);color:#fff;text-align:center;padding:56px 20px 110px;position:relative}
 .eyebrow{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;opacity:.85;margin-bottom:14px}
@@ -97,6 +91,24 @@ svg use{stroke:currentColor}
 .foot a{color:inherit}
 .foot{text-align:center;font-size:12px;color:var(--g600);padding:26px 16px 36px}
 </style>
+<style id="mp-nav-v2">
+/* NAV v2: floating bar (shared) */
+nav.mpnav{position:sticky;top:3px;z-index:200;margin:3px 24px 0;height:64px;padding:0 12px 0 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;border:1px solid #e3ecee;border-radius:18px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 8px 30px rgba(8,50,61,.10)}
+nav.mpnav .mpnav-logo{display:flex;align-items:center;gap:10px;font-family:'Montserrat',sans-serif;font-weight:800;font-size:19px;letter-spacing:-.3px;color:#1a2e44;text-decoration:none;min-height:44px;flex-shrink:0}
+nav.mpnav .mpnav-logo img{width:36px;height:36px;border-radius:8px;object-fit:contain}
+nav.mpnav .mpnav-links{display:flex;align-items:center;gap:18px}
+nav.mpnav .mpnav-links a{position:relative;padding:8px 4px;font-size:14px;font-weight:600;color:#27434d;text-decoration:none;white-space:nowrap}
+nav.mpnav .mpnav-links a:hover,nav.mpnav .mpnav-links a.active{color:#0D7A8A}
+nav.mpnav .mpnav-links a::after{content:"";position:absolute;left:4px;right:4px;bottom:2px;height:2px;background:#F59E0B;transform:scaleX(0);transition:transform .15s}
+nav.mpnav .mpnav-links a:hover::after,nav.mpnav .mpnav-links a.active::after{transform:scaleX(1)}
+nav.mpnav .mpnav-right{display:flex;align-items:center;gap:8px}
+nav.mpnav .mpnav-cta{background:#0973A7;color:#fff;padding:11px 24px;border-radius:999px;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .15s}
+nav.mpnav .mpnav-cta:hover{background:#075d8a;color:#fff}
+nav.mpnav .mp-lang-toggle{border-radius:999px!important}
+@media(max-width:1000px){nav.mpnav .mpnav-links{display:none}nav.mpnav .hamburger{display:flex!important}}
+@media(max-width:700px){nav.mpnav{margin:3px 12px 0;top:3px;padding:0 10px 0 14px}nav.mpnav .mpnav-cta{padding:9px 16px}}
+</style>
+  <link rel="stylesheet" href="/nav-donate.css?v=1" />
 </head>
 <body>
 
@@ -112,10 +124,11 @@ svg use{stroke:currentColor}
   </defs>
 </svg>
 
-<div class="nav">
-  <a class="brand" href="/" style="text-decoration:none">MigrantPortal</a>
-  <div class="links"><a href="/find-help">Find Help</a><a href="/our-story">Our Story</a><a href="/faq">FAQ</a><a class="active" href="/donate">Donate</a></div>
-</div>
+<nav class="mpnav" aria-label="Main navigation">
+  <a href="/" class="mpnav-logo"><img src="logo.png" alt="" /><span><span style="color:#1a2e44">Migrant</span><span style="color:#0D7A8A">Portal</span></span></a>
+  <div class="mpnav-links"><a href="/">Home</a><a href="/how-migrantportal-works">How It Works</a><a href="/vision">Our Vision</a><a href="/find-help">Find Help</a><a href="/requests">Browse Requests</a><a href="/faq">FAQ</a><a href="/contact">Contact</a></div>
+  <div class="mpnav-right nav-right"><a href="/donate" class="mp-donate" aria-current="page">Donate</a><a href="/login" class="mpnav-cta">Sign In</a></div>
+</nav>
 
 <section class="hero">
   <span class="eyebrow">Standing with migrant families</span>
@@ -182,29 +195,6 @@ svg use{stroke:currentColor}
 <div class="foot">© MigrantPortal Inc. · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/contact">Contact</a> · Kansas City</div>
 
 <script src="/api.js"></script>
-<script>
-const amts=document.querySelectorAll('.amt'),ct=document.getElementById('ctat'),imp=document.getElementById('impact');
-const cta=document.getElementById('cta'),err=document.getElementById('err'),custom=document.getElementById('custom'),fee=document.getElementById('fee');
-const lines={25:'Your $25 can put essentials in the hands of a newly arrived migrant family.',50:'Your $50 can help a migrant child start the school year ready to learn.',100:'Your $100 can help a migrant adult learn English and step toward a job.',250:'Your $250 can help a migrant family through an emergency and back to steady ground.'};
-let val=50;
-function render(){ct.textContent=val>=5?`Give $${val} securely`:'Give securely';imp.textContent=lines[val]||(val>=5?`Your $${val} helps a migrant neighbor begin again with dignity.`:'Choose an amount to see what your gift can do.')}
-function showError(m){err.textContent=m;err.hidden=!m}
-amts.forEach(b=>b.onclick=()=>{amts.forEach(x=>x.classList.remove('on'));b.classList.add('on');custom.value='';val=+b.textContent.slice(1);showError('');render()});
-custom.oninput=()=>{amts.forEach(x=>x.classList.remove('on'));val=Math.round(parseFloat(custom.value)*100)/100||0;showError('');render()};
-async function give(){
-  showError('');
-  if(!(val>=5&&val<=10000)){showError('Please choose an amount between $5 and $10,000.');return}
-  cta.disabled=true;
-  try{
-    const r=await fetch(API+'/donations/general-checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({amount_cents:Math.round(val*100),cover_fees:fee.checked})});
-    const d=await r.json().catch(()=>({}));
-    if(r.ok&&d.checkout_url){location.href=d.checkout_url;return}
-    showError(r.status===503?"Online giving isn't open yet. To give now, please send a check (see below) or write to support@migrantportal.com.":(typeof d.detail==='string'?d.detail:'Something went wrong. Please try again.'));
-  }catch(e){showError('We could not reach our payment system. Please check your connection and try again.')}
-  cta.disabled=false;
-}
-cta.onclick=give;
-render();
-</script>
+<script src="/js/donate.js?v=1"></script>
 </body>
 </html>
