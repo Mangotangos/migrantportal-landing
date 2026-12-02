@@ -89,6 +89,15 @@ svg use{stroke:currentColor}
 .err[hidden]{display:none}
 .cta[disabled]{opacity:.65;cursor:wait}
 .foot a{color:inherit}
+#paystep[hidden],#pick[hidden]{display:none}
+#paystep{scroll-margin-top:84px}
+#hosted{border:0;background:transparent;color:var(--teal);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;padding:6px 2px}
+.paysum{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;background:var(--teal-lt);border-radius:12px;padding:14px 16px;margin-bottom:18px}
+.paysum small{display:block;font-size:12.5px;color:#05474d}
+.paysum b{display:block;font:800 28px Montserrat,sans-serif;color:var(--teal-d)}
+.paysum button{border:0;background:transparent;color:var(--teal);font:600 13px Inter,sans-serif;cursor:pointer;padding:12px 0 12px 12px;margin-top:-10px}
+#checkout{min-height:320px}
+body.paying .stick{display:none}
 .foot{text-align:center;font-size:12px;color:var(--g600);padding:26px 16px 36px}
 </style>
 <style id="mp-nav-v2">
@@ -155,6 +164,13 @@ nav.mpnav .mp-lang-toggle{border-radius:999px!important}
 
 <div class="wrap">
   <div class="card">
+    <div id="paystep" hidden>
+      <div class="paysum"><div><small>Your one-time gift</small><b id="sumamt"></b><small>General fund</small></div><button type="button" id="change">&larr; Change amount</button></div>
+      <div id="checkout"></div>
+      <p class="fine">Form not loading? <button type="button" id="hosted">Open Stripe's secure payment page</button></p>
+      <p class="fine">A receipt is emailed to you right away.</p>
+    </div>
+    <div id="pick">
     <h2>Make your gift</h2>
     <p class="sub">Secure checkout in under a minute.</p>
     <div class="amounts" id="amts">
@@ -170,6 +186,7 @@ nav.mpnav .mp-lang-toggle{border-radius:999px!important}
     <button class="cta" id="cta" type="button"><svg width="18" height="18" ><use href="#lock"/></svg><span id="ctat">Give $50 securely</span></button>
     <div class="pay"><span>Visa</span><span>Mastercard</span><span>Amex</span><span>Apple Pay</span><span>Google Pay</span></div>
     <p class="fine">Payments are processed by Stripe over an encrypted connection. A receipt is emailed to you right away.</p>
+    </div>
   </div>
 
   <div class="card side">
@@ -211,7 +228,7 @@ nav.mpnav .mp-lang-toggle{border-radius:999px!important}
 <div class="foot">© MigrantPortal Inc. · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/contact">Contact</a> · Kansas City</div>
 
 <script src="/api.js"></script>
-<script src="/js/donate.js?v=1"></script>
+<script src="/js/donate.js?v=3"></script>
 <script src="/js/mp-nav.js?v=2"></script>
 </body>
 </html>
