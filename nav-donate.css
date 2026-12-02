@@ -1,0 +1,53 @@
+/* Donate button in the site header */
+nav a.mp-donate.mp-donate{display:inline-flex;align-items:center;background:#D13A06;color:#fff;padding:11px 22px;border-radius:999px;font-size:14px;font-weight:700;line-height:1.6;text-decoration:none;white-space:nowrap;flex-shrink:0;transition:background .15s}
+nav a.mp-donate.mp-donate:hover{background:#b13004;color:#fff}
+nav a.mp-donate.mp-donate::after{display:none}
+nav .nav-links a.mp-donate.mp-donate{margin-left:8px}
+nav .nav-links a.mp-donate.mp-donate + a.nav-cta.nav-cta{margin-left:0}
+nav > a.mp-donate.mp-donate-phone{display:none}
+/* mid-size screens: tighten the header so the extra button fits */
+@media(max-width:1380px){
+body>nav .mpnav-logo>span,body>nav .nav-logo>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+body>nav .mpnav-links.mpnav-links,body>nav .nav-links.nav-links{gap:8px}
+body>nav .mpnav-links.mpnav-links a,body>nav .nav-links.nav-links a:not(.mp-donate):not(.nav-cta){font-size:13px;white-space:nowrap}
+body>nav a.mp-donate.mp-donate,body>nav a.mpnav-cta.mpnav-cta,body>nav a.nav-signup.nav-signup,body>nav a.nav-cta.nav-cta{padding-left:14px;padding-right:14px;white-space:nowrap}
+}
+@media(min-width:1201px) and (max-width:1380px){html:not([lang="es"]) body>nav .mpnav-logo>span,html:not([lang="es"]) body>nav .nav-logo>span{position:static;width:auto;height:auto;overflow:visible;clip-path:none}}
+/* homepage and Our Vision collapse their links at the same width as the other pages */
+@media(max-width:1000px){
+body>nav:has(.hamburger) .nav-links.nav-links{display:none}
+body>nav .hamburger{display:flex}
+}
+/* Our Vision hides its links on phones, so Donate gets its own button there */
+@media(max-width:700px){body>nav>a.mp-donate.mp-donate-phone{display:inline-flex;margin-left:auto}}
+@media(min-width:561px) and (max-width:1000px){body>nav .mpnav-logo>span,body>nav .nav-logo>span{position:static;width:auto;height:auto;overflow:visible;clip-path:none}}
+@media(max-width:700px){body>nav a.mp-donate.mp-donate{padding:9px 14px}}
+@media(max-width:400px){
+body>nav.mpnav,body>nav{gap:6px}
+body>nav .mpnav-right,body>nav .nav-right{gap:4px}
+body>nav a.mp-donate.mp-donate,body>nav a.mpnav-cta.mpnav-cta,body>nav a.nav-signup.nav-signup{padding-left:9px;padding-right:9px;font-size:13px}
+body>nav .mp-lang-toggle{min-width:36px!important;padding-left:6px!important;padding-right:6px!important;margin-right:0!important}
+}
+@media(max-width:340px){
+body>nav.mpnav.mpnav,body>nav{margin-left:4px;margin-right:4px;padding-left:6px;padding-right:6px;gap:2px}
+body>nav .mpnav-right,body>nav .nav-right{gap:2px}
+body>nav .hamburger.hamburger{width:34px;min-width:34px;padding-left:0;padding-right:0}
+html[lang="es"] body>nav .mpnav-logo,html[lang="es"] body>nav .nav-logo{display:none}
+html[lang="es"] body>nav .mpnav-right,html[lang="es"] body>nav .nav-right{margin-left:auto}
+}
+/* Spanish labels are longer, so the links collapse sooner */
+@media(max-width:1400px){
+html[lang="es"] body>nav:has(.hamburger) .mpnav-links.mpnav-links,html[lang="es"] body>nav:has(.hamburger) .nav-links.nav-links{display:none}
+html[lang="es"] body>nav .hamburger{display:flex!important}
+}
+/* pages with no menu button keep their links, on a second row when they don't fit beside the buttons */
+@media(min-width:701px) and (max-width:1000px){
+body>nav:not(.mpnav):not(:has(.hamburger)){height:auto;min-height:64px;flex-wrap:wrap}
+body>nav:not(.mpnav):not(:has(.hamburger)) .nav-links.nav-links{width:100%;flex-wrap:wrap;justify-content:center;row-gap:0;padding-bottom:6px}
+}
+@media(min-width:1001px) and (max-width:1400px){
+html[lang="es"] body>nav:not(:has(.hamburger)) .mpnav-logo>span,html[lang="es"] body>nav:not(:has(.hamburger)) .nav-logo>span{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+html[lang="es"] body>nav:not(:has(.hamburger)){height:auto;min-height:64px;flex-wrap:wrap;row-gap:0}
+html[lang="es"] body>nav:not(:has(.hamburger)) .mpnav-links.mpnav-links{order:3;width:100%;flex-wrap:wrap;justify-content:center;padding-bottom:6px}
+html[lang="es"] body>nav:not(:has(.hamburger)) .nav-links.nav-links{width:100%;flex-wrap:wrap;justify-content:center;row-gap:0;padding-bottom:6px}
+}
