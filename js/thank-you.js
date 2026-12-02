@@ -16,6 +16,9 @@
   if (needTitle) {
     document.getElementById('amount-need').textContent = 'toward: ' + needTitle;
   }
+  if (params.get('mode') === 'general') {
+    document.getElementById('primary-cta').href = '/donate';
+  }
   if (needId) {
     document.getElementById('primary-cta').href = '/need?id=' + encodeURIComponent(needId);
   }
