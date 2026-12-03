@@ -3,7 +3,7 @@
 const WALLET_STRIPE_JS='https://js.stripe.com/dahlia/stripe.js';
 const WALLET_OPTIONS={
   buttonHeight:48,
-  layout:{maxColumns:2,maxRows:1,overflow:'never'},
+  layout:{maxColumns:2,maxRows:0,overflow:'never'},
   paymentMethods:{applePay:'always',googlePay:'always',link:'never',paypal:'never',amazonPay:'never',klarna:'never'},
   buttonTheme:{applePay:'black',googlePay:'black'},
   buttonType:{applePay:'donate',googlePay:'donate'}
