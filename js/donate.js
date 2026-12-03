@@ -9,11 +9,11 @@ custom.oninput=()=>{amts.forEach(x=>x.classList.remove('on'));val=Math.round(par
 const pick=document.getElementById('pick'),paystep=document.getElementById('paystep'),sumamt=document.getElementById('sumamt'),change=document.getElementById('change');
 const STRIPE_WAIT_MS=12000;
 let checkout=null,stripeLoading=null;
-function loadStripe(){
+function loadStripe(src){
   if(window.Stripe)return Promise.resolve();
   if(stripeLoading)return stripeLoading;
   stripeLoading=new Promise((resolve,reject)=>{
-    const s=document.createElement('script');s.src='https://js.stripe.com/v3/';s.onload=resolve;
+    const s=document.createElement('script');s.src=src;s.onload=resolve;
     s.onerror=()=>{stripeLoading=null;s.remove();reject(new Error('Stripe.js did not load'))};
     document.head.appendChild(s);
   });
@@ -24,7 +24,9 @@ function closeCheckout(){if(checkout){checkout.destroy();checkout=null}showStep(
 // A request that stalls never raises an error, so give up after a time limit.
 async function createCheckout(d){
   let abandoned=false,timer;
-  const created=loadStripe().then(()=>window.Stripe(d.publishable_key).initEmbeddedCheckout({clientSecret:d.client_secret}))
+  const wallets=d.ui==='elements';
+  const created=loadStripe(wallets?WALLET_STRIPE_JS:'https://js.stripe.com/v3/')
+    .then(()=>wallets?createWalletCheckout(d):window.Stripe(d.publishable_key).initEmbeddedCheckout({clientSecret:d.client_secret}))
     .then(c=>{if(abandoned)c.destroy();return c});
   const limit=new Promise((_,reject)=>{timer=setTimeout(()=>{abandoned=true;reject(new Error('Stripe took too long'))},STRIPE_WAIT_MS)});
   try{return await Promise.race([created,limit])}finally{clearTimeout(timer)}
@@ -37,7 +39,7 @@ async function openCheckout(d){
   paystep.scrollIntoView({block:'nearest'});
 }
 async function requestCheckout(embedded){
-  const r=await fetch(API+'/donations/general-checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({amount_cents:Math.round(val*100),cover_fees:fee.checked,embedded})});
+  const r=await fetch(API+'/donations/general-checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({amount_cents:Math.round(val*100),cover_fees:fee.checked,embedded,elements:embedded})});
   return {r,d:await r.json().catch(()=>({}))};
 }
 // For a form that appears but never fills in, which the page cannot detect.
@@ -59,7 +61,7 @@ async function give(){
     if(r.ok&&d.client_secret){
       try{await openCheckout(d);return}
       catch(e){console.warn('On-page checkout unavailable, using the Stripe page.',e);closeCheckout();cta.disabled=true;({r,d}=await requestCheckout(false))}
-    }
+    }else if(r.status>=500&&r.status!==503){({r,d}=await requestCheckout(false))}
     if(r.ok&&d.checkout_url){location.href=d.checkout_url;return}
     showError(r.status===503?"Online giving isn't open yet. To give now, please send a check (see below) or write to support@migrantportal.com.":(typeof d.detail==='string'?d.detail:'Something went wrong. Please try again.'));
   }catch(e){showError('We could not reach our payment system. Please check your connection and try again.')}
