@@ -97,6 +97,12 @@ svg use{stroke:currentColor}
 .paysum b{display:block;font:800 28px Montserrat,sans-serif;color:var(--teal-d)}
 .paysum button{border:0;background:transparent;color:var(--teal);font:600 13px Inter,sans-serif;cursor:pointer;padding:12px 0 12px 12px;margin-top:-10px}
 #checkout{min-height:320px}
+#checkout[hidden],#walletform[hidden],#wallets[hidden],.ordiv[hidden]{display:none}
+.ordiv{display:flex;align-items:center;gap:12px;margin:16px 0;font-size:13px;color:var(--g600)}
+.ordiv::before,.ordiv::after{content:"";flex:1;height:1px;background:var(--g200)}
+.paylabel{display:block;font-size:14px;color:var(--g700);margin-bottom:4px}
+.payinput{width:100%;border:1.5px solid var(--g200);border-radius:8px;padding:12px;font:16px Inter,sans-serif;margin-bottom:12px}
+#cardel{margin-bottom:16px}
 body.paying .stick{display:none}
 .foot{text-align:center;font-size:12px;color:var(--g600);padding:26px 16px 36px}
 </style>
@@ -167,6 +173,15 @@ nav.mpnav .mp-lang-toggle{border-radius:999px!important}
     <div id="paystep" hidden>
       <div class="paysum"><div><small>Your one-time gift</small><b id="sumamt"></b><small>General fund</small></div><button type="button" id="change">&larr; Change amount</button></div>
       <div id="checkout"></div>
+      <div id="walletform" hidden>
+        <div id="wallets"></div>
+        <div id="ordiv" class="ordiv" hidden>or pay by card</div>
+        <label class="paylabel" for="payemail">Email for your receipt</label>
+        <input class="payinput" type="email" id="payemail" autocomplete="email" />
+        <div id="cardel"></div>
+        <div class="err" id="payerr" role="alert" hidden></div>
+        <button class="cta" id="paybtn" type="button">Donate</button>
+      </div>
       <p class="fine">Form not loading? <button type="button" id="hosted">Open Stripe's secure payment page</button></p>
       <p class="fine">A receipt is emailed to you right away.</p>
     </div>
@@ -228,7 +243,8 @@ nav.mpnav .mp-lang-toggle{border-radius:999px!important}
 <div class="foot">© MigrantPortal Inc. · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/contact">Contact</a> · Kansas City</div>
 
 <script src="/api.js"></script>
-<script src="/js/donate.js?v=3"></script>
+<script src="/js/donate-wallets.js?v=1"></script>
+<script src="/js/donate.js?v=4"></script>
 <script src="/js/mp-nav.js?v=2"></script>
 </body>
 </html>
